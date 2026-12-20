@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    image: bike-demand-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      DB_PATH: /data/demand.db
+    volumes:
+      # Predictions and actuals outlive the container.
+      - demand-data:/data
+    restart: unless-stopped
+
+volumes:
+  demand-data:
